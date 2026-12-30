@@ -29,7 +29,7 @@ services:
   keycloak:
     image: quay.io/keycloak/keycloak:26.0
     container_name: smart-home-keycloak
-    command: start-dev --import-realm
+    command: start-dev
     environment:
       KC_DB: postgres
       KC_DB_URL: jdbc:postgresql://keycloak-db:5432/keycloak
@@ -39,8 +39,6 @@ services:
       KEYCLOAK_ADMIN_PASSWORD: admin
     ports:
       - "8081:8080"
-    volumes:
-      - ./docker/keycloak:/opt/keycloak/data/import
     depends_on:
       keycloak-db:
         condition: service_healthy

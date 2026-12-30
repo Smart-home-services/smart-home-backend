@@ -30,4 +30,9 @@ public class PlantController {
         return ResponseEntity.ok(plantService.findById(id));
     }
 
+    @GetMapping("/house/{houseId}")
+    public ResponseEntity<List<PlantDetailResponse>> getPlantByHouseId(@PathVariable String houseId) {
+        return ResponseEntity.ok(plantService.getPlantsOfHouse(houseId));
+    }
+
 }
